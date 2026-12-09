@@ -557,7 +557,24 @@ def upload_instagram_reel(
 
 
 def _fb_token() -> str:
-    return os.getenv("FB_PAGE_ACCESS_TOKEN") or os.getenv("IG_ACCESS_TOKEN") or ""
+    explicit = os.getenv("FB_PAGE_ACCESS_TOKEN")
+    if explicit:
+        return explicit
+    user_tok = os.getenv("IG_ACCESS_TOKEN") or ""
+    fb_page_id = os.getenv("FB_PAGE_ID")
+    if user_tok and fb_page_id:
+        try:
+            r = requests.get(
+                f"https://graph.facebook.com/v21.0/{fb_page_id}",
+                params={"fields": "access_token", "access_token": user_tok},
+                timeout=15,
+            )
+            page_tok = r.json().get("access_token")
+            if page_tok:
+                return page_tok
+        except Exception:
+            pass
+    return user_tok
 
 
 def test_facebook_connection() -> dict:
