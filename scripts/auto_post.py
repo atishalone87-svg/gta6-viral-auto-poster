@@ -30,7 +30,8 @@ def post_single_clip(
     title: str,
     caption: str,
     hashtags: str = "",
-    target: str = "all"
+    target: str = "all",
+    include_story: bool = False,
 ) -> dict:
     if not video_path.exists():
         raise FileNotFoundError(f"Video not found: {video_path}")
@@ -44,9 +45,9 @@ def post_single_clip(
     print(f"🎯 Target: {target.upper()}", flush=True)
     print("=" * 65, flush=True)
 
-    # 1. Instagram Reels Upload
+    # 1. Instagram Reels (+ optional Story)
     if target in ["all", "instagram"]:
-        print("\n📸 [1/2] Uploading to Instagram Reels...", flush=True)
+        print("\n📸 [1/3] Uploading to Instagram Reels...", flush=True)
         try:
             ig_res = pub.upload_instagram_reel(video_path, caption=full_caption)
             results["instagram"] = ig_res
@@ -54,13 +55,31 @@ def post_single_clip(
                 print(f"✅ Instagram Reel Published! (Media ID: {ig_res.get('media_id')})", flush=True)
             else:
                 print(f"❌ Instagram upload failed: {ig_res.get('message')}", flush=True)
+            if include_story:
+                results["instagram_story"] = pub.upload_instagram_story(video_path)
         except Exception as e:
             print(f"❌ Instagram error: {e}", flush=True)
             results["instagram"] = {"status": "error", "message": str(e)}
 
-    # 2. YouTube Shorts Upload
+    # 2. Facebook Page Reels (+ optional Story)
+    if target in ["all", "facebook"]:
+        print("\n📘 [2/3] Uploading to Facebook Page Reels...", flush=True)
+        try:
+            fb_res = pub.upload_facebook_reel(video_path, description=full_caption)
+            results["facebook"] = fb_res
+            if fb_res.get("status") == "success":
+                print(f"✅ Facebook Reel Published! (Video ID: {fb_res.get('video_id')})", flush=True)
+            else:
+                print(f"❌ Facebook upload failed: {fb_res.get('message')}", flush=True)
+            if include_story:
+                results["facebook_story"] = pub.upload_facebook_story(video_path)
+        except Exception as e:
+            print(f"❌ Facebook error: {e}", flush=True)
+            results["facebook"] = {"status": "error", "message": str(e)}
+
+    # 3. YouTube Shorts Upload
     if target in ["all", "youtube"]:
-        print("\n🎬 [2/2] Uploading to YouTube Shorts...", flush=True)
+        print("\n🎬 [3/3] Uploading to YouTube Shorts...", flush=True)
         try:
             tags = [t.replace("#", "") for t in hashtags.split() if t.startswith("#")]
             yt_res = pub.upload_youtube_short(
@@ -89,7 +108,8 @@ def main():
     parser.add_argument("--title", default="", help="Custom post title")
     parser.add_argument("--caption", default="", help="Custom post caption")
     parser.add_argument("--hashtags", default="", help="Custom hashtags string")
-    parser.add_argument("--target", default="all", choices=["all", "youtube", "instagram"], help="Publish destination")
+    parser.add_argument("--target", default="all", choices=["all", "youtube", "instagram", "facebook"], help="Publish destination")
+    parser.add_argument("--story", action="store_true", help="Also publish IG & FB Stories")
     args = parser.parse_args()
 
     summary_file = FINAL_CLIPS_DIR / "summary.json"
@@ -107,7 +127,8 @@ def main():
             title=args.title or v_path.stem,
             caption=args.caption,
             hashtags=args.hashtags,
-            target=args.target
+            target=args.target,
+            include_story=args.story
         )
     elif args.clip:
         matched = [c for c in summary_data if c.get("index") == args.clip]
@@ -121,7 +142,8 @@ def main():
             title=item.get("viral_title") or item.get("hook_headline", "GTA 6 Viral Clip"),
             caption=f"{item.get('hook_headline', '')}\nSpoken Hook: \"{item.get('opening_hook', '')}\"",
             hashtags=item.get("hashtags", "#shorts #gaming #gta6"),
-            target=args.target
+            target=args.target,
+            include_story=args.story
         )
     elif args.all:
         if not summary_data:
@@ -136,7 +158,8 @@ def main():
                     title=item.get("viral_title") or item.get("hook_headline", "GTA 6 Viral Clip"),
                     caption=f"{item.get('hook_headline', '')}\nSpoken Hook: \"{item.get('opening_hook', '')}\"",
                     hashtags=item.get("hashtags", "#shorts #gaming #gta6"),
-                    target=args.target
+                    target=args.target,
+                    include_story=args.story
                 )
     else:
         parser.print_help()

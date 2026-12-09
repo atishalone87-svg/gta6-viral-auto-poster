@@ -556,11 +556,148 @@ def upload_instagram_reel(
     return {"status": "success", "media_id": media_id, "url": permalink}
 
 
+def _fb_token() -> str:
+    return os.getenv("FB_PAGE_ACCESS_TOKEN") or os.getenv("IG_ACCESS_TOKEN") or ""
+
+
+def test_facebook_connection() -> dict:
+    """Checks Facebook Page Graph API connection."""
+    token = _fb_token()
+    fb_page_id = os.getenv("FB_PAGE_ID")
+    if not token or not fb_page_id:
+        return {"status": "error", "message": "Missing FB_PAGE_ID or FB_PAGE_ACCESS_TOKEN/IG_ACCESS_TOKEN"}
+    r = requests.get(
+        f"https://graph.facebook.com/v21.0/{fb_page_id}",
+        params={"fields": "name,followers_count,fan_count", "access_token": token},
+        timeout=15,
+    )
+    data = r.json()
+    if r.status_code != 200 or "error" in data:
+        return {"status": "error", "message": str(data.get("error", data))}
+    return {"status": "success", "page_name": data.get("name"), "followers": data.get("followers_count", 0)}
+
+
+def _upload_fb_video_phase(endpoint: str, video_path: Path, finish_params: dict) -> dict:
+    """Shared 3-phase Meta Page upload (start -> rupload binary -> finish) for FB Reels and FB Stories."""
+    token = _fb_token()
+    fb_page_id = os.getenv("FB_PAGE_ID")
+    if not token or not fb_page_id:
+        return {"status": "error", "message": "Missing FB_PAGE_ID or FB_PAGE_ACCESS_TOKEN/IG_ACCESS_TOKEN"}
+
+    base_url = f"https://graph.facebook.com/v21.0/{fb_page_id}/{endpoint}"
+    r_start = requests.post(base_url, data={"upload_phase": "start", "access_token": token}, timeout=30)
+    if r_start.status_code != 200:
+        return {"status": "error", "message": f"FB {endpoint} start failed: {r_start.text}"}
+
+    start_data = r_start.json()
+    video_id = start_data.get("video_id")
+    upload_url = start_data.get("upload_url")
+    if not video_id or not upload_url:
+        return {"status": "error", "message": f"FB {endpoint} missing video_id/upload_url: {start_data}"}
+
+    file_size = video_path.stat().st_size
+    with open(video_path, "rb") as f:
+        video_bytes = f.read()
+
+    headers = {
+        "Authorization": f"OAuth {token}",
+        "offset": "0",
+        "file_size": str(file_size),
+        "Content-Type": "application/octet-stream",
+    }
+    r_up = requests.post(upload_url, headers=headers, data=video_bytes, timeout=180)
+    if r_up.status_code not in (200, 204):
+        return {"status": "error", "message": f"FB {endpoint} binary upload failed: {r_up.text}"}
+
+    payload = {"upload_phase": "finish", "video_id": video_id, "access_token": token, **finish_params}
+    r_fin = requests.post(base_url, data=payload, timeout=60)
+    if r_fin.status_code != 200:
+        return {"status": "error", "message": f"FB {endpoint} finish failed: {r_fin.text}"}
+
+    return {"status": "success", "video_id": video_id, "url": f"https://www.facebook.com/reel/{video_id}/"}
+
+
+def upload_facebook_reel(video_path: Path, description: str) -> dict:
+    """Publishes a vertical 9:16 video as a Facebook Page Reel."""
+    return _upload_fb_video_phase(
+        "video_reels",
+        video_path,
+        {"video_state": "PUBLISHED", "description": description},
+    )
+
+
+def upload_facebook_story(video_path: Path) -> dict:
+    """Publishes a vertical 9:16 video to the Facebook Page Story."""
+    return _upload_fb_video_phase("video_stories", video_path, {})
+
+
+def upload_instagram_story(video_path: Path) -> dict:
+    """Publishes a vertical 9:16 video to Instagram Stories via resumable upload."""
+    token = os.getenv("IG_ACCESS_TOKEN")
+    ig_user_id = os.getenv("IG_USER_ID")
+    if not token or not ig_user_id:
+        return {"status": "error", "message": "Missing IG_ACCESS_TOKEN or IG_USER_ID"}
+
+    file_size = video_path.stat().st_size
+    r1 = requests.post(
+        f"https://graph.facebook.com/v21.0/{ig_user_id}/media",
+        data={"media_type": "STORIES", "upload_type": "resumable", "access_token": token},
+        timeout=30,
+    )
+    if r1.status_code != 200:
+        return {"status": "error", "message": f"IG Story init failed: {r1.text}"}
+
+    container_id = r1.json().get("id")
+    upload_url = r1.json().get("uri")
+    with open(video_path, "rb") as f:
+        video_bytes = f.read()
+    r2 = requests.post(
+        upload_url,
+        headers={
+            "Authorization": f"OAuth {token}",
+            "offset": "0",
+            "file_size": str(file_size),
+            "Content-Type": "application/octet-stream",
+        },
+        data=video_bytes,
+        timeout=180,
+    )
+    if r2.status_code not in (200, 204):
+        return {"status": "error", "message": f"IG Story binary upload failed: {r2.text}"}
+
+    for _ in range(30):
+        time.sleep(4)
+        st = requests.get(
+            f"https://graph.facebook.com/v21.0/{container_id}",
+            params={"fields": "status_code", "access_token": token},
+            timeout=15,
+        ).json()
+        if st.get("status_code") == "FINISHED":
+            break
+        if st.get("status_code") in ("ERROR", "EXPIRED"):
+            return {"status": "error", "message": f"IG Story container error: {st}"}
+    else:
+        return {"status": "error", "message": "Timeout waiting for IG Story container"}
+
+    r3 = requests.post(
+        f"https://graph.facebook.com/v21.0/{ig_user_id}/media_publish",
+        data={"creation_id": container_id, "access_token": token},
+        timeout=30,
+    )
+    if r3.status_code != 200:
+        return {"status": "error", "message": f"IG Story publish failed: {r3.text}"}
+    return {"status": "success", "media_id": r3.json().get("id")}
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--test":
         print("\n=== INSTAGRAM GRAPH API TEST ===")
         ig_res = test_instagram_connection()
         print(json.dumps(ig_res, indent=2))
+
+        print("\n=== FACEBOOK GRAPH API TEST ===")
+        fb_res = test_facebook_connection()
+        print(json.dumps(fb_res, indent=2))
 
         print("\n=== YOUTUBE DATA API TEST ===")
         yt_res = test_youtube_connection()
