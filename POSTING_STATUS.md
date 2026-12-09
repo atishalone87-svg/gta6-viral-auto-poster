@@ -12,3 +12,5 @@
 | **#08** | `clip_08.mp4` | `ATTACK CHOPPER SURVIVAL! 🚁` | POSTED | FAILED | [YouTube Short](https://youtube.com/shorts/UClgPK60E2w) | **POSTED** ✅ |
 | **#09** | `clip_09.mp4` | `MISSION PASSED CELEBRATION! 🎉` | POSTED | FAILED | [YouTube Short](https://youtube.com/shorts/1s9t1nEaMXU) | **POSTED** ✅ |
 | **#10** | `clip_10.mp4` | `GTA 6 PURE OPENING CHAOS! ⚡` | POSTED | FAILED | [YouTube Short](https://youtube.com/shorts/QA4ex2EHB8k) | **POSTED** ✅ |
+| **#11** | `kai_speed_clip_01.mp4` | `Kai & Speed Barely Escaped This GTA 6 Heist! ??` | POSTED | POSTED | [YouTube Short](https://youtube.com/shorts/oJF-hT3lECI) \| [Instagram Reel](https://www.instagram.com/reel/Dguki31BZ7I/) | **POSTED** ✅ |
+| **#12** | `kai_speed_clip_02.mp4` | `His Entire GTA 6 Money Just Reset?! ?? #shorts` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
