@@ -27,6 +27,7 @@ __pycache__/
 # ==========================================
 final_clips/clip_01.mp4
 final_clips/clip_02.mp4
+final_clips/long_*.mp4
 
 # ==========================================
 # Large Raw Media, Temp & Heavy Web Submodules

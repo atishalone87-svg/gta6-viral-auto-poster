@@ -47,3 +47,9 @@ Har roz raat **11:30 PM IST** par automation is log ko update karega taaki aap e
 - **Isse Kya Fayda Hua & Aage Kya Fayda Hoga:**
   - **Fayda Hua:** Same-day multi-upload throttling (`0` views bug) aur `#12` duplicate re-post bug permanently fix ho gaya; `c08` ke corrupted audio stream ko `ffprobe` ne pakda aur `us_vault_clip_16.mp4` cleanly rebuild hua.
   - **Aage Fayda Hoga:** Agle `7` din (`2026-12-10` to `2026-12-16`) har roz sirf `1` high-heatmap `29.5–33.5s` USA Short/Reel (`98–100/100` title) + Story + Feed Post drop hone se `1.2K+` views wale winners consistent honge, comments/saves badhenge, aur `YT 4 -> 50+ subs`, `IG 0 -> 50+ followers`, `FB 36 -> 100+ followers` ki taraf channel scale karega.
+
+### 2026-12-10 (Morning Update) — 16:9 Long Video Live + 0–50 View Reposts Queued
+- **Long-Form 16:9 Compilation (`3m 40s`, `1920x1080`, `60fps`):** `scripts/render_long_16x9.py` se 7-chapter US compilation (`long_gta6_us_moments_16x9.mp4`) build karke **YouTube** aur **Facebook Page** dono par live publish kiya:
+  - YouTube Long Video: https://www.youtube.com/watch?v=1TDYSxnkZRA (custom `1280x720` thumbnail ke saath)
+  - Facebook Page Video: https://www.facebook.com/1460434000487518/videos/1515810361614722/ (resumable 4 MB chunked uploader `upload_facebook_video` se)
+- **0–50 View Reposts (`#20–#23`):** `scripts/repackage_low_view_reposts.py` se 4 low-view clips (`kai_speed_clip_01`, `kai_speed_clip_02`, `clip_04`, `clip_03`) ko halka edit (`0.5–10s` trim, `1.03x` zoom, fresh color/audio pass, aur `<=60` char viral titles) karke `status.csv` mein `2026-12-17` se `2026-12-20` (`max 1 clip/day`) ke liye queue kiya (`repost_clip_20..23.mp4`).

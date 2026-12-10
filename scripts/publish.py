@@ -648,6 +648,136 @@ def upload_facebook_story(video_path: Path) -> dict:
     return _upload_fb_video_phase("video_stories", video_path, {})
 
 
+def upload_youtube_long(
+    video_path: Path,
+    title: str,
+    description: str,
+    tags: list = None,
+    thumbnail_path: Path = None,
+) -> dict:
+    """Uploads a standard 16:9 long-form video to YouTube (with optional custom thumbnail)."""
+    from googleapiclient.http import MediaFileUpload
+
+    try:
+        service = get_youtube_service()
+    except Exception as e:
+        return {"status": "error", "message": f"Authentication failed: {e}"}
+
+    body = {
+        "snippet": {
+            "title": title[:100],
+            "description": description,
+            "tags": (tags or []) + ["GTA6", "GTAVI", "IShowSpeed", "KaiCenat", "Gaming"],
+            "categoryId": "20",
+        },
+        "status": {
+            "privacyStatus": "public",
+            "selfDeclaredMadeForKids": False,
+        },
+    }
+
+    try:
+        media = MediaFileUpload(
+            str(video_path),
+            mimetype="video/mp4",
+            resumable=True,
+            chunksize=1024 * 1024 * 5,
+        )
+        request = service.videos().insert(part="snippet,status", body=body, media_body=media)
+        print(f"[YouTube Long] Uploading {video_path.name}...")
+        response = None
+        while response is None:
+            status, response = request.next_chunk()
+            if status:
+                print(f"[YouTube Long] Progress: {int(status.progress() * 100)}%")
+
+        video_id = response.get("id")
+        if thumbnail_path and Path(thumbnail_path).exists():
+            try:
+                service.thumbnails().set(
+                    videoId=video_id,
+                    media_body=MediaFileUpload(str(thumbnail_path), mimetype="image/jpeg"),
+                ).execute()
+                print(f"[YouTube Long] Custom thumbnail uploaded: {Path(thumbnail_path).name}")
+            except Exception as te:
+                print(f"[YouTube Long] Thumbnail upload notice: {te}")
+
+        video_url = f"https://www.youtube.com/watch?v={video_id}"
+        print(f"[YouTube Long] Published! Watch at: {video_url}")
+        return {"status": "success", "video_id": video_id, "url": video_url}
+    except Exception as e:
+        return {"status": "error", "message": f"Long upload failed: {e}"}
+
+
+def upload_facebook_video(video_path: Path, title: str, description: str) -> dict:
+    """Publishes a 16:9 long-form video to the Facebook Page feed via resumable chunked upload."""
+    token = _fb_token()
+    fb_page_id = os.getenv("FB_PAGE_ID")
+    if not token or not fb_page_id:
+        return {"status": "error", "message": "Missing FB_PAGE_ID or FB_PAGE_ACCESS_TOKEN/IG_ACCESS_TOKEN"}
+
+    url = f"https://graph-video.facebook.com/v21.0/{fb_page_id}/videos"
+    file_size = video_path.stat().st_size
+
+    r_start = requests.post(
+        url,
+        data={"upload_phase": "start", "file_size": str(file_size), "access_token": token},
+        timeout=30,
+    )
+    if r_start.status_code != 200:
+        return {"status": "error", "message": f"FB video start failed: {r_start.text}"}
+
+    sdata = r_start.json()
+    session_id = sdata.get("upload_session_id")
+    vid = sdata.get("video_id")
+    start_offset = int(sdata.get("start_offset", 0))
+    end_offset = int(sdata.get("end_offset", 0))
+
+    with open(video_path, "rb") as f:
+        while start_offset < end_offset:
+            f.seek(start_offset)
+            chunk = f.read(min(end_offset - start_offset, 4 * 1024 * 1024))
+            for attempt in range(3):
+                try:
+                    r_tr = requests.post(
+                        url,
+                        data={
+                            "upload_phase": "transfer",
+                            "upload_session_id": session_id,
+                            "start_offset": str(start_offset),
+                            "access_token": token,
+                        },
+                        files={"video_file_chunk": ("chunk.mp4", chunk, "application/octet-stream")},
+                        timeout=180,
+                    )
+                    if r_tr.status_code == 200:
+                        tdata = r_tr.json()
+                        start_offset = int(tdata.get("start_offset", end_offset))
+                        end_offset = int(tdata.get("end_offset", end_offset))
+                        break
+                    if attempt == 2:
+                        return {"status": "error", "message": f"FB video chunk failed: {r_tr.text}"}
+                except Exception as ce:
+                    if attempt == 2:
+                        return {"status": "error", "message": f"FB video chunk error: {ce}"}
+                    time.sleep(3)
+
+    r_fin = requests.post(
+        url,
+        data={
+            "upload_phase": "finish",
+            "upload_session_id": session_id,
+            "title": title,
+            "description": description,
+            "access_token": token,
+        },
+        timeout=60,
+    )
+    if r_fin.status_code != 200:
+        return {"status": "error", "message": f"FB video finish failed: {r_fin.text}"}
+    return {"status": "success", "video_id": vid, "url": f"https://www.facebook.com/{fb_page_id}/videos/{vid}/"}
+
+
 def upload_instagram_story(video_path: Path) -> dict:
     """Publishes a vertical 9:16 video to Instagram Stories via resumable upload."""
     token = os.getenv("IG_ACCESS_TOKEN")

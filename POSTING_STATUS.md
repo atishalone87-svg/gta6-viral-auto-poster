@@ -21,3 +21,7 @@
 | **#17** | `us_vault_clip_17.mp4` | `5-STAR SWAT AMBUSH WIPED HIM! 🚔` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
 | **#18** | `us_vault_clip_18.mp4` | `HOW TO RIP OPEN ATMS IN GTA 6! 💰` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
 | **#19** | `us_vault_clip_19.mp4` | `NEVER SKIP BANK VAULT BOXES! 💸` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
+| **#20** | `repost_clip_20.mp4` | `NEVER TRUST KAI IN A HEIST! 🚨` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
+| **#21** | `repost_clip_21.mp4` | `LOST ALL HIS CASH IN 1 SECOND! 💀` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
+| **#22** | `repost_clip_22.mp4` | `UNREAL GTA 6 CRASH SURVIVAL! 💥` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
+| **#23** | `repost_clip_23.mp4` | `SPEED RAGE QUIT IN GTA 6! 🤬` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
