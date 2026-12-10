@@ -12,5 +12,12 @@
 | **#08** | `clip_08.mp4` | `ATTACK CHOPPER SURVIVAL! 🚁` | POSTED | FAILED | [YouTube Short](https://youtube.com/shorts/UClgPK60E2w) | **POSTED** ✅ |
 | **#09** | `clip_09.mp4` | `MISSION PASSED CELEBRATION! 🎉` | POSTED | FAILED | [YouTube Short](https://youtube.com/shorts/1s9t1nEaMXU) | **POSTED** ✅ |
 | **#10** | `clip_10.mp4` | `GTA 6 PURE OPENING CHAOS! ⚡` | POSTED | FAILED | [YouTube Short](https://youtube.com/shorts/QA4ex2EHB8k) | **POSTED** ✅ |
-| **#11** | `kai_speed_clip_01.mp4` | `Kai & Speed Barely Escaped This GTA 6 Heist! ??` | POSTED | POSTED | [YouTube Short](https://youtube.com/shorts/oJF-hT3lECI) \| [Instagram Reel](https://www.instagram.com/reel/Dguki31BZ7I/) | **POSTED** ✅ |
-| **#12** | `kai_speed_clip_02.mp4` | `His Entire GTA 6 Money Just Reset?! ?? #shorts` | POSTED | POSTED | [YouTube Short](https://youtube.com/shorts/J5B4csRHcjw) \| [Instagram Reel](https://www.instagram.com/reel/DgurNSDIy1L/) | **POSTED** ✅ |
+| **#11** | `kai_speed_clip_01.mp4` | `KAI & SPEED BARELY ESCAPED! 🚨` | POSTED | POSTED | [YouTube Short](https://youtube.com/shorts/oJF-hT3lECI) \| [Instagram Reel](https://www.instagram.com/reel/Dguki31BZ7I/) | **POSTED** ✅ |
+| **#12** | `kai_speed_clip_02.mp4` | `HIS ENTIRE MONEY RESET TO ! 💀` | POSTED | POSTED | [YouTube Short](https://youtube.com/shorts/J5B4csRHcjw) \| [Instagram Reel](https://www.instagram.com/reel/DgurNSDIy1L/) | **POSTED** ✅ |
+| **#13** | `us_vault_clip_13.mp4` | `REAL UFO ABDUCTION IN GTA 6?! 🛸` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
+| **#14** | `us_vault_clip_14.mp4` | `DEMON RITUAL EASTER EGG! 😈` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
+| **#15** | `us_vault_clip_15.mp4` | `NEVER ENTER THIS BUNKER! 🚨` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
+| **#16** | `us_vault_clip_16.mp4` | `26 SECONDS LEFT FOR $1 MILLION! ⏱️` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
+| **#17** | `us_vault_clip_17.mp4` | `5-STAR SWAT AMBUSH WIPED HIM! 🚔` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
+| **#18** | `us_vault_clip_18.mp4` | `HOW TO RIP OPEN ATMS IN GTA 6! 💰` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
+| **#19** | `us_vault_clip_19.mp4` | `NEVER SKIP BANK VAULT BOXES! 💸` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |

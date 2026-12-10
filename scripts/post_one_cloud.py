@@ -19,6 +19,7 @@ import json
 import csv
 import argparse
 import subprocess
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 # Ensure UTF-8 output encoding across Windows / Linux GitHub runners
@@ -30,6 +31,7 @@ SCRIPTS_DIR = WORKSPACE_DIR / "scripts"
 STATUS_CSV = WORKSPACE_DIR / "status.csv"
 STATUS_MD = WORKSPACE_DIR / "POSTING_STATUS.md"
 SUMMARY_JSON = FINAL_CLIPS_DIR / "summary.json"
+SEO_META_JSON = FINAL_CLIPS_DIR / "usa_seo_metadata.json"
 
 sys.path.insert(0, str(WORKSPACE_DIR))
 sys.path.insert(0, str(SCRIPTS_DIR))
@@ -216,20 +218,44 @@ def post_next_single_clip(dry_run: bool = False) -> bool:
 
     rows = load_status_csv()
     summary_items = load_summary_json()
+    seo_items = []
+    if SEO_META_JSON.exists():
+        try:
+            seo_items = json.loads(SEO_META_JSON.read_text(encoding="utf-8"))
+        except Exception:
+            seo_items = []
 
-    # Find the first pending or scheduled clip
+    ist = timezone(timedelta(hours=5, minutes=30))
+    today_ist = datetime.now(ist).strftime("%Y-%m-%d")
+
+    # Enforce max 1 clip/day rule
+    already_today = [
+        r for r in rows
+        if r.get("overall_status") == "POSTED" and r.get("scheduled_date") == today_ist
+    ]
+    if already_today:
+        print(f"🛑 [Max 1 Clip/Day] Already posted for {today_ist} (Clip #{already_today[0]['index']}: {already_today[0]['filename']}). Skipping.")
+        return True
+
+    # Find the first pending or scheduled clip due today or earlier
     target_row = None
     target_idx = None
 
     for row in rows:
         if row.get("overall_status") in ["SCHEDULED", "PENDING"]:
+            sched = (row.get("scheduled_date") or "").strip()
+            if sched and sched > today_ist:
+                continue
             target_row = row
             target_idx = int(row["index"])
             break
 
     if not target_row:
-        print("🎉 [Auto-Poster] All clips (clip_01 to clip_10) have already been published!")
-        print("Nothing left to post. Cloud workflow finished.")
+        upcoming = [r.get("scheduled_date") for r in rows if r.get("overall_status") in ["SCHEDULED", "PENDING"] and r.get("scheduled_date")]
+        if upcoming:
+            print(f"🕒 [Auto-Poster] No clip due for {today_ist}. Next scheduled: {min(upcoming)}")
+        else:
+            print("🎉 [Auto-Poster] All clips have already been published!")
         return True
 
     filename = target_row["filename"]
@@ -238,13 +264,14 @@ def post_next_single_clip(dry_run: bool = False) -> bool:
         print(f"❌ Error: Video file not found: {video_path}")
         return False
 
-    # Retrieve custom metadata from summary.json if available
+    # Retrieve custom metadata from usa_seo_metadata.json or summary.json if available
+    seo_entry = next((item for item in seo_items if item.get("index") == target_idx), {})
     summary_entry = next((item for item in summary_items if item.get("index") == target_idx), {})
-    title = target_row.get("title") or summary_entry.get("viral_title") or f"GTA 6 Highlight #{target_idx:02d}"
-    headline = summary_entry.get("hook_headline") or title
-    hashtags = summary_entry.get("hashtags") or "#ishowspeed #gta6 #viral #shorts #gaming #reels"
+    title = target_row.get("title") or seo_entry.get("viral_title") or summary_entry.get("viral_title") or f"GTA 6 Highlight #{target_idx:02d}"
+    headline = seo_entry.get("hook_headline") or summary_entry.get("hook_headline") or title
+    hashtags = seo_entry.get("hashtags") or summary_entry.get("hashtags") or "#ishowspeed #gta6 #viral #shorts #gaming #reels"
 
-    caption_text = f"{headline}\n\nWatch full GTA 6 viral action highlight #{target_idx:02d}!"
+    caption_text = seo_entry.get("youtube_description") or f"{headline}\n\nWatch full GTA 6 viral action highlight #{target_idx:02d}!"
 
     print("\n" + "=" * 70)
     print(f"🚀 CLOUD RUNNER: Posting Clip #{target_idx:02d}: {filename}")
