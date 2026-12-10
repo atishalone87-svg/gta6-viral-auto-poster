@@ -289,11 +289,15 @@ def post_next_single_clip(dry_run: bool = False) -> bool:
         title=title,
         caption=caption_text,
         hashtags=hashtags,
-        target="all"
+        target="all",
+        include_story=True
     )
 
     yt_res = results.get("youtube", {})
     ig_res = results.get("instagram", {})
+    fb_res = results.get("facebook", {})
+    ig_story_res = results.get("instagram_story", {})
+    fb_story_res = results.get("facebook_story", {})
 
     yt_success = yt_res.get("status") == "success"
     ig_success = ig_res.get("status") == "success"
@@ -334,6 +338,8 @@ def post_next_single_clip(dry_run: bool = False) -> bool:
     print(f"📊 Results for Clip #{target_idx:02d}:")
     print(f"  - YouTube: {target_row['youtube_status']} ({target_row.get('youtube_link', 'N/A')})")
     print(f"  - Instagram: {target_row['instagram_status']} ({target_row.get('instagram_link', 'N/A')})")
+    print(f"  - Facebook Reel: {fb_res.get('status', 'N/A')} ({fb_res.get('url', 'N/A')})")
+    print(f"  - IG Story: {ig_story_res.get('status', 'N/A')} | FB Story: {fb_story_res.get('status', 'N/A')}")
     print(f"  - Overall: {target_row['overall_status']}")
     print("=" * 70)
 
