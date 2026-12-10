@@ -53,3 +53,13 @@ Har roz raat **11:30 PM IST** par automation is log ko update karega taaki aap e
   - YouTube Long Video: https://www.youtube.com/watch?v=1TDYSxnkZRA (custom `1280x720` thumbnail ke saath)
   - Facebook Page Video: https://www.facebook.com/1460434000487518/videos/1515810361614722/ (resumable 4 MB chunked uploader `upload_facebook_video` se)
 - **0–50 View Reposts (`#20–#23`):** `scripts/repackage_low_view_reposts.py` se 4 low-view clips (`kai_speed_clip_01`, `kai_speed_clip_02`, `clip_04`, `clip_03`) ko halka edit (`0.5–10s` trim, `1.03x` zoom, fresh color/audio pass, aur `<=60` char viral titles) karke `status.csv` mein `2026-12-17` se `2026-12-20` (`max 1 clip/day`) ke liye queue kiya (`repost_clip_20..23.mp4`).
+
+### 2026-12-10 (Afternoon Update) — Meta Originality Transform + Channel Watermark
+- **Root Cause (Screenshot Audit):** Instagram par *"This content may not be original to you"* flag tha kyunki purani Reels bina commentary/watermark ke raw clips thi.
+- **Kya Kiya:**
+  - Purani already-posted clips (`clip_03..10.mp4`, `kai_speed_clip_01..02.mp4`, `us_vault_clip_13.mp4`) ko GitHub repo se remove kiya (`git rm --cached`, local disk par safe hain).
+  - `scripts/transform_meta_original.py` se sabhi `10` scheduled clips (`#14–#23`) ko Meta-originality standards ke hisaab se upgrade kiya:
+    1. **Original 5–6s US English Commentary Voiceover Intro (`edge-tts`)** with automatic background audio ducking.
+    2. **Royalty-free `-25 dB` Synth Tension Bed (`bg_tension_bed.wav`)**.
+    3. **Branded `@gta6viralvault2026` Pill Watermark** + **Animated Crimson Progress Bar** + subtle color grade.
+    4. `usa_seo_metadata.json` mein `@ishowspeed` / `@kaicenat` creator credits add kiye (bina YouTube URL ya `#shorts` ke).
