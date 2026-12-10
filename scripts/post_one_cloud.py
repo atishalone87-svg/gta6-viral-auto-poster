@@ -272,6 +272,10 @@ def post_next_single_clip(dry_run: bool = False) -> bool:
     hashtags = seo_entry.get("hashtags") or summary_entry.get("hashtags") or "#ishowspeed #gta6 #viral #shorts #gaming #reels"
 
     caption_text = seo_entry.get("youtube_description") or f"{headline}\n\nWatch full GTA 6 viral action highlight #{target_idx:02d}!"
+    # Clean IG/FB captions: no external YouTube URLs, no #shorts, no duplicate hashtags
+    ig_clean_tags = " ".join(t for t in hashtags.split() if t.lower() != "#shorts")
+    ig_caption_text = seo_entry.get("ig_caption") or f"{title.replace('#shorts', '').replace('#Shorts', '').strip()}\n\n{ig_clean_tags}".strip()
+    fb_caption_text = seo_entry.get("fb_caption") or ig_caption_text
 
     print("\n" + "=" * 70)
     print(f"🚀 CLOUD RUNNER: Posting Clip #{target_idx:02d}: {filename}")
@@ -290,7 +294,9 @@ def post_next_single_clip(dry_run: bool = False) -> bool:
         caption=caption_text,
         hashtags=hashtags,
         target="all",
-        include_story=True
+        include_story=True,
+        ig_caption=ig_caption_text,
+        fb_caption=fb_caption_text,
     )
 
     yt_res = results.get("youtube", {})

@@ -32,11 +32,15 @@ def post_single_clip(
     hashtags: str = "",
     target: str = "all",
     include_story: bool = False,
+    ig_caption: str = None,
+    fb_caption: str = None,
 ) -> dict:
     if not video_path.exists():
         raise FileNotFoundError(f"Video not found: {video_path}")
 
     full_caption = f"{title}\n\n{caption}\n\n{hashtags}".strip()
+    ig_text = (ig_caption or full_caption).strip()
+    fb_text = (fb_caption or full_caption).strip()
     results = {}
 
     print("\n" + "=" * 65, flush=True)
@@ -49,7 +53,7 @@ def post_single_clip(
     if target in ["all", "instagram"]:
         print("\n📸 [1/3] Uploading to Instagram Reels...", flush=True)
         try:
-            ig_res = pub.upload_instagram_reel(video_path, caption=full_caption)
+            ig_res = pub.upload_instagram_reel(video_path, caption=ig_text)
             results["instagram"] = ig_res
             if ig_res.get("status") == "success":
                 print(f"✅ Instagram Reel Published! (Media ID: {ig_res.get('media_id')})", flush=True)
@@ -65,7 +69,7 @@ def post_single_clip(
     if target in ["all", "facebook"]:
         print("\n📘 [2/3] Uploading to Facebook Page Reels...", flush=True)
         try:
-            fb_res = pub.upload_facebook_reel(video_path, description=full_caption)
+            fb_res = pub.upload_facebook_reel(video_path, description=fb_text)
             results["facebook"] = fb_res
             if fb_res.get("status") == "success":
                 print(f"✅ Facebook Reel Published! (Video ID: {fb_res.get('video_id')})", flush=True)
