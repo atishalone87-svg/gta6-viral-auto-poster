@@ -14,7 +14,7 @@
 | **#10** | `clip_10.mp4` | `GTA 6 PURE OPENING CHAOS! ⚡` | POSTED | FAILED | [YouTube Short](https://youtube.com/shorts/QA4ex2EHB8k) | **POSTED** ✅ |
 | **#11** | `kai_speed_clip_01.mp4` | `KAI & SPEED BARELY ESCAPED! 🚨` | POSTED | POSTED | [YouTube Short](https://youtube.com/shorts/oJF-hT3lECI) \| [Instagram Reel](https://www.instagram.com/reel/Dguki31BZ7I/) | **POSTED** ✅ |
 | **#12** | `kai_speed_clip_02.mp4` | `HIS ENTIRE MONEY RESET TO ! 💀` | POSTED | POSTED | [YouTube Short](https://youtube.com/shorts/J5B4csRHcjw) \| [Instagram Reel](https://www.instagram.com/reel/DgurNSDIy1L/) | **POSTED** ✅ |
-| **#13** | `us_vault_clip_13.mp4` | `REAL UFO ABDUCTION IN GTA 6?! 🛸` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
+| **#13** | `us_vault_clip_13.mp4` | `REAL UFO ABDUCTION IN GTA 6?! 🛸` | POSTED | POSTED | [YouTube Short](https://youtube.com/shorts/7A9tQfRduL8) \| [Instagram Reel](https://www.instagram.com/reel/DgwUXDhh4I-/) | **POSTED** ✅ |
 | **#14** | `us_vault_clip_14.mp4` | `DEMON RITUAL EASTER EGG! 😈` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
 | **#15** | `us_vault_clip_15.mp4` | `NEVER ENTER THIS BUNKER! 🚨` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
 | **#16** | `us_vault_clip_16.mp4` | `26 SECONDS LEFT FOR $1 MILLION! ⏱️` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
