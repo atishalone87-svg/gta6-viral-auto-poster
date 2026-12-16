@@ -21,7 +21,7 @@
 | **#17** | `us_vault_clip_17.mp4` | `5-STAR SWAT AMBUSH WIPED HIM! 🚔` | POSTED | POSTED | [YouTube Short](https://youtube.com/shorts/TbPB26SKWdw) \| [Instagram Reel](https://www.instagram.com/reel/Dg5k80XBrpq/) | **POSTED** ✅ |
 | **#18** | `us_vault_clip_18.mp4` | `HOW TO RIP OPEN ATMS IN GTA 6! 💰` | POSTED | POSTED | [YouTube Short](https://youtube.com/shorts/bNld5Ddzz30) \| [Instagram Reel](https://www.instagram.com/reel/Dg8LmBZhmXC/) | **POSTED** ✅ |
 | **#19** | `us_vault_clip_19.mp4` | `NEVER SKIP BANK VAULT BOXES! 💸` | POSTED | POSTED | [YouTube Short](https://youtube.com/shorts/-4gUlpFhaI4) \| [Instagram Reel](https://www.instagram.com/reel/Dg-v5HbODTT/) | **POSTED** ✅ |
-| **#20** | `repost_clip_20.mp4` | `NEVER TRUST KAI IN A HEIST! 🚨` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
+| **#20** | `repost_clip_20.mp4` | `NEVER TRUST KAI IN A HEIST! 🚨` | FAILED | POSTED | [Instagram Reel](https://www.instagram.com/reel/DhBQcezTQFR/) | **POSTED** ✅ |
 | **#21** | `repost_clip_21.mp4` | `LOST ALL HIS CASH IN 1 SECOND! 💀` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
 | **#22** | `repost_clip_22.mp4` | `UNREAL GTA 6 CRASH SURVIVAL! 💥` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
 | **#23** | `repost_clip_23.mp4` | `SPEED RAGE QUIT IN GTA 6! 🤬` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
