@@ -63,3 +63,37 @@ Har roz raat **11:30 PM IST** par automation is log ko update karega taaki aap e
     2. **Royalty-free `-25 dB` Synth Tension Bed (`bg_tension_bed.wav`)**.
     3. **Branded `@gta6viralvault2026` Pill Watermark** + **Animated Crimson Progress Bar** + subtle color grade.
     4. `usa_seo_metadata.json` mein `@ishowspeed` / `@kaicenat` creator credits add kiye (bina YouTube URL ya `#shorts` ke).
+
+---
+
+## 2026-12-17 (23:30 IST) / 2026-12-18 — 3-Layer Viral Gate Audit, Queue Overhaul & 7 Fresh US Outlier Clips
+
+- **Channel Stats & `yt-audit` Fix:**
+  - **YouTube (`@GTA6ViralVault-2026`):** `17` recent items fetched (`temp_work/yt_agent_channel_audit.json`). `yt-package/title.py` par `#13–#19` titles `94–98/100` (`<=60` chars) rahe, jabki `yt-viral/swipe.py` ne 3 strong US outliers detect kiye: `TypicalGamer` (*Robbing TRILLIONAIRE Mansions* `388K` views `2.27x`, *SECRET PRESIDENT BUNKER* `364K` views `2.13x`) aur `KaiCenatLive` (`4.9M` views `1.63x`).
+  - **Critical Auth Fix Needed (`publish.py --test`):** YouTube Data API refresh token expire/revoke ho gaya hai (`invalid_grant: Token has been expired or revoked`), jiski wajah se `2026-12-17` (`#20`) aur `2026-12-18` (`#21`) par Instagram Reel live gaya par YouTube Shorts upload `FAILED` raha. Local par `python scripts/auth_youtube.py` chalakar `YOUTUBE_TOKEN_JSON` secret GitHub par update karna zaroori hai.
+  - **Instagram (`@gta6viralvault2026`):** `1` follower (`+1` from `0`) | `28` media posts. Top recent Reels `us_vault_clip_13` (`18` likes), `us_vault_clip_14` (`18` likes), `us_vault_clip_15` (`14` likes) rahe, jabki `#16–#20` par `0–1` likes aur `0` comments aaye.
+  - **Facebook Page (`GTA 6 Viral Vault`):** `38` followers (`+2` from `36`).
+- **Earshot Audio Scores & LUFS:**
+  - Purani repost queue fail hui: `repost_clip_21.mp4` (`-12.7 LUFS`, `3.0/10` clipped vocals/dropouts), `repost_clip_22.mp4` (`-14.6 LUFS`, `4.0/10` mid-word cut/muddy balance), `repost_clip_23.mp4` (`-11.5 LUFS`, `3.0/10` buried vocals/distortion).
+  - Naye 7 verified US clips (`us_vault_clip_22..28.mp4`) sabhi `0` clipped samples ke saath **`-13.0` se `-15.1 LUFS`** (`-1.0` to `-2.0 dBTP`) aur **`5.0–6.0/10`** Earshot LLM score pass kar chuke hain (`heartbeat/pulse` subtle underscore + room depth mastering on `#23`, `#25`, `#26`).
+- **AI Studio Viral Potential Scores & Verdicts:**
+  - Purane `repost_clip_21.mp4` (`45/100 REJECT`) aur `repost_clip_23.mp4` (`35/100 REJECT` — fake *"IShowSpeed Rage Quit"* headline jabki footage crash par khatam hui) ko 3-layer gate ne block kiya.
+  - Naye sabhi 7 clips (`us_vault_clip_22..28.mp4`) ne **`VIRAL_PASS` (`85–92/100`)** score kiya with 100% truthful Hook Cards, real action, blurred 9:16 BG, sharp facecam, aur complete story arc:
+    - `#22` (`us_vault_clip_22.mp4`, `30.8s`): Title `100/100` | Hook `9.6/10` | Earshot `-15.1 LUFS`, `5.0/10` | AI Studio **`92/100`** (`VIRAL_PASS`)
+    - `#23` (`us_vault_clip_23.mp4`, `29.2s`): Title `98/100` | Hook `9.6/10` | Earshot `-14.3 LUFS`, `5.0/10` | AI Studio **`92/100`** (`VIRAL_PASS`)
+    - `#24` (`us_vault_clip_24.mp4`, `33.7s`): Title `100/100` | Hook `9.6/10` | Earshot `-14.3 LUFS`, `5.0/10` | AI Studio **`85/100`** (`VIRAL_PASS`)
+    - `#25` (`us_vault_clip_25.mp4`, `32.6s`): Title `100/100` | Hook `9.6/10` | Earshot `-14.8 LUFS`, `6.0/10` | AI Studio **`92/100`** (`VIRAL_PASS`)
+    - `#26` (`us_vault_clip_26.mp4`, `31.1s`): Title `100/100` | Hook `9.6/10` | Earshot `-14.5 LUFS`, `5.0/10` | AI Studio **`90/100`** (`VIRAL_PASS`)
+    - `#27` (`us_vault_clip_27.mp4`, `32.8s`): Title `100/100` | Hook `8.7/10` | Earshot `-14.0 LUFS`, `6.0/10` | AI Studio **`92/100`** (`VIRAL_PASS`)
+    - `#28` (`us_vault_clip_28.mp4`, `31.0s`): Title `100/100` | Hook `9.6/10` | Earshot `-13.0 LUFS`, `5.0/10` | AI Studio **`85/100`** (`VIRAL_PASS`)
+- **Kya Kiya:**
+  1. `origin/main` sync kiya (`#15–#21` live postings status update hue), `check_reference_channels.py` (`26` trending videos) + `verify_viral_gate.py --channel` + `publish.py --test` chalaya.
+  2. `verify_viral_gate.py` ko `TimeoutExpired` handling aur `earshot llm` `gemini-3.5-flash-lite` fallback ke saath harden kiya, aur remaining queue (`#22`, `#23`) audit karke dono weak/rejected reposts ko replace kiya.
+  3. `TypicalGamer` ke top US outlier heatmap peaks (`AAbVu3r0mAI`, `tHtIl6i7sus`, `Uv1gEWyL4Ks`) + `IShowSpeed`/`KaiCenat` (`Hcg067atjCU`, `izXcd-bU72k`) se `scripts/render_us_vault_batch2.py` ke zariye `7` fresh `29.2–33.7s` `1080x1920` split-screen clips (`us_vault_clip_22..28.mp4`), Story cards (`1080x1920`), Feed posts (`1080x1350`), YouTube thumbnails (`1280x720`), aur `usa_seo_metadata.json` build kiye.
+  4. `status.csv`, `POSTING_STATUS.md`, `final_clips/summary.json`, aur `01_Reference_Check/weekly_plan_2026-12-18.md` (`2026-12-19` to `2026-12-25`, max `1 clip/day`) update karke GitHub par push kiya.
+- **Ab Tak Kya Hua:**
+  - Total `21` clips (`#01–#21`) run ho chuki hain (`#20` aur `#21` IG par live, YT par expired token ki wajah se pending/failed), IG followers `0 -> 1` aur FB Page followers `36 -> 38` pahunch gaye.
+  - Agle `7` din (`2026-12-19` se `2026-12-25`) ke liye `7` fresh, non-repost, 100% 3-layer `VIRAL_PASS` clips queue mein ready hain.
+- **Isse Kya Fayda Hua & Aage Kya Fayda Hoga:**
+  - **Fayda Hua:** Fake headline (`repost_clip_23`) aur muddy/clipped repost audio (`#21–#23`) live hone se pehle hi pakde gaye, aur unki jagah `85–92/100` wale genuine `TypicalGamer` + `IShowSpeed` + `Kai Cenat` US outlier clips schedule ho gaye.
+  - **Aage Fayda Hoga:** Repost throttling khatam hogi aur high-action `TypicalGamer` Easter Eggs/heists + `Speed`/`Kai` reactions har roz `1 clip/day` drop hone se IG/FB/YT par comments, saves aur followers tezi se grow honge (bas `auth_youtube.py` se YouTube OAuth token renew karte hi YT Shorts auto-posting bhi turant resume ho jayegi).
