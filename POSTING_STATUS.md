@@ -23,10 +23,7 @@
 | **#19** | `us_vault_clip_19.mp4` | `NEVER SKIP BANK VAULT BOXES! 💸` | POSTED | POSTED | [YouTube Short](https://youtube.com/shorts/-4gUlpFhaI4) \| [Instagram Reel](https://www.instagram.com/reel/Dg-v5HbODTT/) | **POSTED** ✅ |
 | **#20** | `repost_clip_20.mp4` | `NEVER TRUST KAI IN A HEIST! 🚨` | FAILED | POSTED | [Instagram Reel](https://www.instagram.com/reel/DhBQcezTQFR/) | **POSTED** ✅ |
 | **#21** | `repost_clip_21.mp4` | `LOST ALL HIS CASH IN 1 SECOND! 💀` | FAILED | POSTED | [Instagram Reel](https://www.instagram.com/reel/DhD1CsdN169/) | **POSTED** ✅ |
-| **#22** | `us_vault_clip_22.mp4` | `TRAPPED AT 4 STARS IN LOMBANK! 🚨` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
-| **#23** | `us_vault_clip_23.mp4` | `4-STAR BANK BREACH ESCAPE! 💥` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
+| **#22** | `us_vault_clip_22.mp4` | `TRAPPED AT 4 STARS IN LOMBANK! 🚨` | POSTED | POSTED | [YouTube Short](https://youtube.com/shorts/aO7MnvA5dUc) \| [Instagram Reel](https://www.instagram.com/reel/DhGaUNRh5S3/) | **POSTED** ✅ |
+| **#23** | `us_vault_clip_23.mp4` | `4-STAR BANK BREACH ESCAPE! 💥` | POSTED | POSTED | [YouTube Short](https://youtube.com/shorts/xOlBJAv912U) \| [Instagram Reel](https://www.instagram.com/reel/DhJSSwFNaUy/) | **POSTED** ✅ |
 | **#24** | `us_vault_clip_24.mp4` | `PRESIDENT BUNKER VAULT & HATCH! 🤯` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
 | **#25** | `us_vault_clip_25.mp4` | `NPC PULLED A GUN ON HIM! 🔫` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
-| **#26** | `us_vault_clip_26.mp4` | `TRUCK BED SAVED $94,900 IN CASH! 💰` | 900 Stash Bags in GTA 6! 💰 #shorts | SCHEDULED | [YouTube Short](SCHEDULED) | **** ⏳ |
-| **#27** | `us_vault_clip_27.mp4` | `TRILLIONAIRE MANSION STEALTH FAIL! 🐢` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
-| **#28** | `us_vault_clip_28.mp4` | `SPEED TRAPPED IN DARK ROOM! 😱` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
