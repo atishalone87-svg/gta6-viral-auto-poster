@@ -26,4 +26,4 @@
 | **#22** | `us_vault_clip_22.mp4` | `TRAPPED AT 4 STARS IN LOMBANK! 🚨` | POSTED | POSTED | [YouTube Short](https://youtube.com/shorts/aO7MnvA5dUc) \| [Instagram Reel](https://www.instagram.com/reel/DhGaUNRh5S3/) | **POSTED** ✅ |
 | **#23** | `us_vault_clip_23.mp4` | `4-STAR BANK BREACH ESCAPE! 💥` | POSTED | POSTED | [YouTube Short](https://youtube.com/shorts/xOlBJAv912U) \| [Instagram Reel](https://www.instagram.com/reel/DhJSSwFNaUy/) | **POSTED** ✅ |
 | **#24** | `us_vault_clip_24.mp4` | `PRESIDENT BUNKER VAULT & HATCH! 🤯` | POSTED | POSTED | [YouTube Short](https://youtube.com/shorts/rMZfaa_q820) \| [Instagram Reel](https://www.instagram.com/reel/DhLkU3Zhh8J/) | **POSTED** ✅ |
-| **#25** | `us_vault_clip_25.mp4` | `NPC PULLED A GUN ON HIM! 🔫` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
+| **#25** | `us_vault_clip_25.mp4` | `NPC PULLED A GUN ON HIM! 🔫` | POSTED | POSTED | [YouTube Short](https://youtube.com/shorts/zUZObL8fG1A) \| [Instagram Reel](https://www.instagram.com/reel/DhOI1E6iGp3/) | **POSTED** ✅ |
