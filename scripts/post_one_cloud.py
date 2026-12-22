@@ -226,7 +226,15 @@ def post_next_single_clip(dry_run: bool = False) -> bool:
             seo_items = []
 
     ist = timezone(timedelta(hours=5, minutes=30))
-    today_ist = datetime.now(ist).strftime("%Y-%m-%d")
+    now_ist = datetime.now(ist)
+    today_ist = now_ist.strftime("%Y-%m-%d")
+
+    # Enforce peak-window posting (20:00 - 22:30 IST / 14:30 - 17:00 UTC) on scheduled CI runs
+    if os.getenv("GITHUB_EVENT_NAME") == "schedule":
+        ist_minutes = now_ist.hour * 60 + now_ist.minute
+        if not (20 * 60 <= ist_minutes <= 22 * 60 + 30):
+            print(f"🕒 [Peak-Time Gate] Current time is {now_ist.strftime('%H:%M IST')} (outside 20:00–22:30 IST peak window). Skipping.")
+            return True
 
     # Enforce max 1 clip/day rule
     already_today = [
@@ -297,6 +305,8 @@ def post_next_single_clip(dry_run: bool = False) -> bool:
         include_story=True,
         ig_caption=ig_caption_text,
         fb_caption=fb_caption_text,
+        tags=seo_entry.get("youtube_tags"),
+        youtube_description=caption_text,
     )
 
     yt_res = results.get("youtube", {})

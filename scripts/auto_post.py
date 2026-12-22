@@ -34,11 +34,14 @@ def post_single_clip(
     include_story: bool = False,
     ig_caption: str = None,
     fb_caption: str = None,
+    tags: list = None,
+    youtube_description: str = None,
 ) -> dict:
     if not video_path.exists():
         raise FileNotFoundError(f"Video not found: {video_path}")
 
     full_caption = f"{title}\n\n{caption}\n\n{hashtags}".strip()
+    yt_desc = (youtube_description or full_caption).strip()
     ig_text = (ig_caption or full_caption).strip()
     fb_text = (fb_caption or full_caption).strip()
     results = {}
@@ -85,12 +88,12 @@ def post_single_clip(
     if target in ["all", "youtube"]:
         print("\n🎬 [3/3] Uploading to YouTube Shorts...", flush=True)
         try:
-            tags = [t.replace("#", "") for t in hashtags.split() if t.startswith("#")]
+            yt_tags = tags if tags else [t.replace("#", "") for t in hashtags.split() if t.startswith("#")]
             yt_res = pub.upload_youtube_short(
                 video_path=video_path,
                 title=title,
-                description=full_caption,
-                tags=tags
+                description=yt_desc,
+                tags=yt_tags
             )
             results["youtube"] = yt_res
             if yt_res.get("status") == "success":

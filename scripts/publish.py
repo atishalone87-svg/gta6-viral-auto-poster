@@ -383,13 +383,29 @@ def upload_youtube_short(
     except Exception as e:
         return {"status": "error", "message": f"Authentication failed: {e}"}
 
-    clean_title = f"{title[:80]} #Shorts"
+    clean_title = title.strip()
+    if "#shorts" not in clean_title.lower():
+        clean_title = f"{clean_title[:90].rstrip()} #Shorts"
+    else:
+        clean_title = clean_title[:100]
+
+    # Deduplicate tags while preserving order and long-tail search phrases
+    merged_tags = []
+    seen_tags = set()
+    for t in (tags or []) + ["GTA 6", "GTA VI", "Gaming Shorts", "Shorts"]:
+        t_clean = str(t).strip().lstrip("#")
+        if t_clean and t_clean.lower() not in seen_tags:
+            seen_tags.add(t_clean.lower())
+            merged_tags.append(t_clean)
+
     body = {
         "snippet": {
             "title": clean_title,
-            "description": f"{description}\n\n#Shorts #Viral #Gaming #GTA6",
-            "tags": (tags or []) + ["Shorts", "Viral", "YouTubeShorts", "GTA6", "Gaming"],
-            "categoryId": "20"  # Gaming category
+            "description": description.strip(),
+            "tags": merged_tags[:20],
+            "categoryId": "20",  # Gaming category
+            "defaultLanguage": "en",
+            "defaultAudioLanguage": "en-US",
         },
         "status": {
             "privacyStatus": "public",
@@ -461,6 +477,7 @@ def upload_instagram_reel(
             "media_type": "REELS",
             "video_url": public_url,
             "caption": caption,
+            "share_to_feed": "true",
             "access_token": token
         }
         try:
@@ -484,6 +501,7 @@ def upload_instagram_reel(
             "media_type": "REELS",
             "upload_type": "resumable",
             "caption": caption,
+            "share_to_feed": "true",
             "access_token": token
         }
         r1 = requests.post(init_url, data=init_params, timeout=30)
