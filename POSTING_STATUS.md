@@ -27,3 +27,10 @@
 | **#23** | `us_vault_clip_23.mp4` | `4-STAR BANK BREACH ESCAPE! 💥` | POSTED | POSTED | [YouTube Short](https://youtube.com/shorts/xOlBJAv912U) \| [Instagram Reel](https://www.instagram.com/reel/DhJSSwFNaUy/) | **POSTED** ✅ |
 | **#24** | `us_vault_clip_24.mp4` | `PRESIDENT BUNKER VAULT & HATCH! 🤯` | POSTED | POSTED | [YouTube Short](https://youtube.com/shorts/rMZfaa_q820) \| [Instagram Reel](https://www.instagram.com/reel/DhLkU3Zhh8J/) | **POSTED** ✅ |
 | **#25** | `us_vault_clip_25.mp4` | `NPC PULLED A GUN ON HIM! 🔫` | POSTED | POSTED | [YouTube Short](https://youtube.com/shorts/zUZObL8fG1A) \| [Instagram Reel](https://www.instagram.com/reel/DhOI1E6iGp3/) | **POSTED** ✅ |
+| **#26** | `us_vault_clip_26.mp4` | `TRUCK BED SAVED $94,900 IN CASH! 💰` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
+| **#27** | `us_vault_clip_27.mp4` | `TRILLIONAIRE MANSION STEALTH FAIL! 🐢` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
+| **#28** | `us_vault_clip_28.mp4` | `SPEED TRAPPED IN DARK ROOM! 😱` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
+| **#29** | `us_vault_clip_29.mp4` | `5-STAR COP CAR HIGHWAY CHASE! 🚨` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
+| **#30** | `us_vault_clip_30.mp4` | `NOOSE OBLITERATED HIM AT PRISON! 💀` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
+| **#31** | `us_vault_clip_31.mp4` | `MILITARY TOWER STEALTH FAIL! 💀` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |
+| **#32** | `us_vault_clip_32.mp4` | `4-STAR GLASS WALL CRASH IN GTA 6! 💥` | SCHEDULED | SCHEDULED | Auto-Scheduler Queue | **SCHEDULED** 🕒 |

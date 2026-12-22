@@ -1,75 +1,15 @@
 {
-  "scanned_at": "2026-12-17 23:31 IST",
+  "scanned_at": "2026-12-22 23:30 IST",
   "items": [
-    {
-      "id": "izXcd-bU72k",
-      "channel": "IShowSpeed",
-      "region": "US",
-      "lang": "en",
-      "title": "🔴EXPLORING VICE CITY - GTA 6 STREAM (EASTER EGGS)",
-      "views": 11000000,
-      "duration": 20702,
-      "url": "https://www.youtube.com/watch?v=izXcd-bU72k"
-    },
-    {
-      "id": "91c96JtcIFg",
-      "channel": "IShowSpeed",
-      "region": "US",
-      "lang": "en",
-      "title": "🔴FIRST TO MAKE $1 MILLION IN GTA 6 WINS! ft. Kai Cenat 💰",
-      "views": 6800000,
-      "duration": 17441,
-      "url": "https://www.youtube.com/watch?v=91c96JtcIFg"
-    },
-    {
-      "id": "5tdj53ioJ-c",
-      "channel": "KaiCenatLive",
-      "region": "US",
-      "lang": "en",
-      "title": "🌴PLAYING GTA 6 FOR THE FIRST TIME🌴 (DAY 2)",
-      "views": 4900000,
-      "duration": 42141,
-      "url": "https://www.youtube.com/watch?v=5tdj53ioJ-c"
-    },
     {
       "id": "2BRL4ALMCyA",
       "channel": "IShowSpeed (Videos)",
       "region": "US",
       "lang": "en",
       "title": "iSHOWSPEED x GTA 6 | OFFICIAL TRAILER",
-      "views": 4500000,
+      "views": 4600000,
       "duration": 67,
       "url": "https://www.youtube.com/watch?v=2BRL4ALMCyA"
-    },
-    {
-      "id": "dSDUAAr-w_g",
-      "channel": "KaiCenatLive",
-      "region": "US",
-      "lang": "en",
-      "title": "BEATING GTA 6 *FINALE*",
-      "views": 3500000,
-      "duration": 27321,
-      "url": "https://www.youtube.com/watch?v=dSDUAAr-w_g"
-    },
-    {
-      "id": "LHoHInbPkk0",
-      "channel": "KaiCenatLive",
-      "region": "US",
-      "lang": "en",
-      "title": "🌴PLAYING GTA 6 FOR THE FIRST TIME🌴 (DAY 3)",
-      "views": 3000000,
-      "duration": 42898,
-      "url": "https://www.youtube.com/watch?v=LHoHInbPkk0"
-    },
-    {
-      "id": "yX4DH_msPkI",
-      "channel": "KaiCenatLive",
-      "region": "US",
-      "lang": "en",
-      "title": "🌴PLAYING GTA 6 FOR THE FIRST TIME🌴 (DAY 2)",
-      "views": 2800000,
-      "duration": 41546,
-      "url": "https://www.youtube.com/watch?v=yX4DH_msPkI"
     },
     {
       "id": "S3NEzaumEnQ",
@@ -87,19 +27,9 @@
       "region": "US",
       "lang": "en",
       "title": "Robbing TRILLIONAIRE Mansions in GTA 6! (Free Roam)",
-      "views": 388000,
+      "views": 413000,
       "duration": 3050,
       "url": "https://www.youtube.com/watch?v=AAbVu3r0mAI"
-    },
-    {
-      "id": "tHtIl6i7sus",
-      "channel": "TypicalGamer",
-      "region": "US",
-      "lang": "en",
-      "title": "Breaking Into the SECRET PRESIDENT BUNKER in GTA 6! (Rare Weapons)",
-      "views": 364000,
-      "duration": 3045,
-      "url": "https://www.youtube.com/watch?v=tHtIl6i7sus"
     },
     {
       "id": "Uv1gEWyL4Ks",
@@ -107,7 +37,7 @@
       "region": "US",
       "lang": "en",
       "title": "How to Rob BIG BANKS in GTA 6! (Max Money)",
-      "views": 228000,
+      "views": 257000,
       "duration": 1760,
       "url": "https://www.youtube.com/watch?v=Uv1gEWyL4Ks"
     },
@@ -117,7 +47,7 @@
       "region": "US",
       "lang": "en",
       "title": "1 Hour of Robbing Banks in GTA 6! (Free Roam Money)",
-      "views": 205000,
+      "views": 223000,
       "duration": 4385,
       "url": "https://www.youtube.com/watch?v=pEK49E0p_aM"
     },
@@ -127,7 +57,7 @@
       "region": "US",
       "lang": "en",
       "title": "Sneaking into 6 STAR Areas in GTA 6! (Free Roam)",
-      "views": 183000,
+      "views": 208000,
       "duration": 3387,
       "url": "https://www.youtube.com/watch?v=VV3Vhj1grP0"
     },
@@ -137,9 +67,19 @@
       "region": "US",
       "lang": "en",
       "title": "I Breached the MAX SECURITY Prison in GTA 6!",
-      "views": 159000,
+      "views": 197000,
       "duration": 2510,
       "url": "https://www.youtube.com/watch?v=JzAc6mMDB14"
+    },
+    {
+      "id": "wW9rLqcOpBA",
+      "channel": "TypicalGamer",
+      "region": "US",
+      "lang": "en",
+      "title": "I Escaped the MAX SECURITY Prison in GTA 6!",
+      "views": 176000,
+      "duration": 5486,
+      "url": "https://www.youtube.com/watch?v=wW9rLqcOpBA"
     },
     {
       "id": "efmdUD_zk6k",
@@ -147,7 +87,7 @@
       "region": "US",
       "lang": "en",
       "title": "I Breached the Military Base UNDETECTED in GTA 6!",
-      "views": 159000,
+      "views": 169000,
       "duration": 4476,
       "url": "https://www.youtube.com/watch?v=efmdUD_zk6k"
     },
@@ -157,19 +97,19 @@
       "region": "US",
       "lang": "en",
       "title": "I Became a Pirate in GTA 6! (Free Roam)",
-      "views": 147000,
+      "views": 161000,
       "duration": 4010,
       "url": "https://www.youtube.com/watch?v=sA3WiqQPJkM"
     },
     {
-      "id": "wW9rLqcOpBA",
+      "id": "TvVx0-ReXYk",
       "channel": "TypicalGamer",
       "region": "US",
       "lang": "en",
-      "title": "I Escaped the MAX SECURITY Prison in GTA 6!",
-      "views": 120000,
-      "duration": 5486,
-      "url": "https://www.youtube.com/watch?v=wW9rLqcOpBA"
+      "title": "GTA 6 FULL MOVIE with Typical Gamer!",
+      "views": 93000,
+      "duration": 86400,
+      "url": "https://www.youtube.com/watch?v=TvVx0-ReXYk"
     },
     {
       "id": "X6b5YV9zVRk",
@@ -177,19 +117,9 @@
       "region": "US",
       "lang": "en",
       "title": "Trying to Escape 6-STARS in GTA 6! (Free Roam)",
-      "views": 7600,
+      "views": 74000,
       "duration": 3483,
       "url": "https://www.youtube.com/watch?v=X6b5YV9zVRk"
-    },
-    {
-      "id": "TlQNohBQBnU",
-      "channel": "TechnoGamerzOfficial",
-      "region": "IN",
-      "lang": "hi",
-      "title": "MY FIRST MISSION WITH LUCIA | GTA 6 GAMEPLAY #5",
-      "views": 16000000,
-      "duration": 6508,
-      "url": "https://www.youtube.com/watch?v=TlQNohBQBnU"
     },
     {
       "id": "XEwWmbgITco",
@@ -197,19 +127,9 @@
       "region": "IN",
       "lang": "hi",
       "title": "I STOLE MY DREAM CAR | GTA 6 GAMEPLAY #8",
-      "views": 13000000,
+      "views": 14000000,
       "duration": 6633,
       "url": "https://www.youtube.com/watch?v=XEwWmbgITco"
-    },
-    {
-      "id": "vmUzrN1S4aY",
-      "channel": "TechnoGamerzOfficial",
-      "region": "IN",
-      "lang": "hi",
-      "title": "SUPERCAR RACING IN VICE CITY! | GTA 6 GAMEPLAY #6",
-      "views": 13000000,
-      "duration": 4465,
-      "url": "https://www.youtube.com/watch?v=vmUzrN1S4aY"
     },
     {
       "id": "oGzY5wIbEvA",
@@ -217,7 +137,7 @@
       "region": "IN",
       "lang": "hi",
       "title": "I STARTED ROBBING THE CITY | GTA 6 GAMEPLAY #9",
-      "views": 12000000,
+      "views": 13000000,
       "duration": 5638,
       "url": "https://www.youtube.com/watch?v=oGzY5wIbEvA"
     },
@@ -227,7 +147,7 @@
       "region": "IN",
       "lang": "hi",
       "title": "THE POLICE CAUGHT US! | GTA 6 GAMEPLAY #7",
-      "views": 12000000,
+      "views": 13000000,
       "duration": 6317,
       "url": "https://www.youtube.com/watch?v=whXWL5cEWbI"
     },
@@ -237,7 +157,7 @@
       "region": "IN",
       "lang": "hi",
       "title": "WE BOUGHT OUR FIRST HOUSE | GTA 6 GAMEPLAY #10",
-      "views": 11000000,
+      "views": 12000000,
       "duration": 3808,
       "url": "https://www.youtube.com/watch?v=OpZYAej0GEM"
     },
@@ -247,9 +167,19 @@
       "region": "IN",
       "lang": "hi",
       "title": "I EXPLORED VICE CITY | GTA 6 GAMEPLAY #11",
-      "views": 9600000,
+      "views": 11000000,
       "duration": 4151,
       "url": "https://www.youtube.com/watch?v=wxGSCo4AJhg"
+    },
+    {
+      "id": "q5_8eTTeXys",
+      "channel": "TechnoGamerzOfficial",
+      "region": "IN",
+      "lang": "hi",
+      "title": "MY NEW CAR COLLECTION | GTA 6 GAMEPLAY #13",
+      "views": 9800000,
+      "duration": 5024,
+      "url": "https://www.youtube.com/watch?v=q5_8eTTeXys"
     },
     {
       "id": "v4u6ag51rnE",
@@ -257,7 +187,7 @@
       "region": "IN",
       "lang": "hi",
       "title": "I RENTED $500K LAMBORGHINI | GTA 6 GAMEPLAY #12",
-      "views": 4200000,
+      "views": 5100000,
       "duration": 2728,
       "url": "https://www.youtube.com/watch?v=v4u6ag51rnE"
     }

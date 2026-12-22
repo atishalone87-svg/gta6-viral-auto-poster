@@ -97,3 +97,39 @@ Har roz raat **11:30 PM IST** par automation is log ko update karega taaki aap e
 - **Isse Kya Fayda Hua & Aage Kya Fayda Hoga:**
   - **Fayda Hua:** Fake headline (`repost_clip_23`) aur muddy/clipped repost audio (`#21–#23`) live hone se pehle hi pakde gaye, aur unki jagah `85–92/100` wale genuine `TypicalGamer` + `IShowSpeed` + `Kai Cenat` US outlier clips schedule ho gaye.
   - **Aage Fayda Hoga:** Repost throttling khatam hogi aur high-action `TypicalGamer` Easter Eggs/heists + `Speed`/`Kai` reactions har roz `1 clip/day` drop hone se IG/FB/YT par comments, saves aur followers tezi se grow honge (bas `auth_youtube.py` se YouTube OAuth token renew karte hi YT Shorts auto-posting bhi turant resume ho jayegi).
+
+
+---
+
+## 2026-12-22 (23:30 IST) — Queue Recovery, 4 Fresh US Outlier Clips (#29–#32) & 3-Layer Gate Pass
+
+- **Channel Stats & `yt-audit` Fix:**
+  - **YouTube (`@GTA6ViralVault-2026`):** `4` subscribers | `39` videos | `6,614` total channel views (`publish.py --test` OAuth token 100% live & healthy). Recent Shorts `#22–#25` (`aO7MnvA5dUc` `0` views, `xOlBJAv912U` `1` view, `rMZfaa_q820` `9` views, `zUZObL8fG1A` `2` views) par `yt-package/title.py` ne `#shorts #Shorts` double-tag overflow pakda (`62–65` chars, score `76–80/100`) — `publish.py` (`ab2436e`) mein fix ho chuka hai aur naye `#29–#32` titles `52–57` chars par **`98–100/100`** score kar rahe hain.
+  - **Competitor Scan (`check_reference_channels.py` + `yt-viral/swipe.py`):** `19` trending GTA 6 videos scan hue (`01_Reference_Check/latest_trending.md`); top US outlier `TypicalGamer` (*Robbing TRILLIONAIRE Mansions*, `413K` views, `2.21x` median) aur `KaiCenatLive` (`1.6M` views).
+  - **Instagram (`@gta6viralvault2026`):** `1` follower | `33` media posts (`0–1` likes on recent 10 Reels, `0` comments, `0` active Stories).
+  - **Facebook Page (`GTA 6 Viral Vault`):** `38` followers | recent 10 posts `0–1` likes, `0` comments/shares, `0` Stories.
+  - **Queue Bug Caught (`status.csv`):** `7f84778` CI sync mein `#26–#28` rows drop ho gayi thi aur `#25` aaj (`2026-12-22`) post hone ke baad `0` `SCHEDULED` clips bachi thi. `#26–#28` restore kiye aur `#29–#32` add karke poora **7-day (`2026-12-23`..`2026-12-29`)** queue restore kiya (`max 1 clip/day`).
+- **Earshot Audio Scores & LUFS:**
+  - 3-layer gate ne `#29` ke initial candidates block kiye: UFO beam (`+0.9 dBTP` / raw source-mic scream clipping `3.0/10`) aur Red Phone Bunker (`3.0–4.0/10` robotic intercom clash), aur `#30` ke initial `aecho`/tension-bed clash (`3.0/10`) ko bhi pakda.
+  - Mastering fix (`highpass=85`, `350Hz -2dB`, `2.0kHz +1.8dB`, `3.8kHz -3.5dB` gunshot de-harsh, `alimiter 0.794`, clean sentence-boundary cuts) ke baad sabhi `7` scheduled clips (`#26–#32`) `0` clipped samples ke saath **`-13.0` se `-15.6 LUFS`** (`-0.2` to `-3.0 dBTP`) aur **`5.0–6.0/10`** Earshot LLM score pass kar chuki hain.
+- **AI Studio Viral Potential Scores & Verdicts (`gemini-3.5-flash-lite` fallback on `gemini-4-hydrogen` 503):**
+  - Low-action `Tsunami Zorrusso` candidate (`68/100 NEEDS_REWORK` — insufficient visual action) ko gate ne block kiya aur high-action `5-Star Cop Car Highway Chase` (`92/100`) se replace kiya.
+  - Sabhi `7` scheduled clips (`#26–#32`) **`VIRAL_PASS`** (`85–92/100`) hain:
+    - `#26` (`us_vault_clip_26.mp4`, `31.1s`, `2026-12-23`): Title `100/100` (`51c`) | Hook `9.6/10` | Earshot `-14.5 LUFS`, `5.0/10` | AI Studio **`90/100`** (`VIRAL_PASS`)
+    - `#27` (`us_vault_clip_27.mp4`, `32.8s`, `2026-12-24`): Title `100/100` (`58c`) | Hook `8.7/10` | Earshot `-14.0 LUFS`, `6.0/10` | AI Studio **`92/100`** (`VIRAL_PASS`)
+    - `#28` (`us_vault_clip_28.mp4`, `31.0s`, `2026-12-25`): Title `100/100` (`52c`) | Hook `9.6/10` | Earshot `-13.0 LUFS`, `5.0/10` | AI Studio **`85/100`** (`VIRAL_PASS`)
+    - `#29` (`us_vault_clip_29.mp4`, `32.1s`, `2026-12-26`): Title `98/100` (`53c`) | Hook `8.7/10` | Earshot `-14.8 LUFS`, `5.0/10` | AI Studio **`92/100`** (`VIRAL_PASS`)
+    - `#30` (`us_vault_clip_30.mp4`, `34.5s`, `2026-12-27`): Title `100/100` (`57c`) | Hook `9.6/10` | Earshot `-14.0 LUFS`, `5.0/10` | AI Studio **`85/100`** (`VIRAL_PASS`)
+    - `#31` (`us_vault_clip_31.mp4`, `29.5s`, `2026-12-28`): Title `100/100` (`52c`) | Hook `9.6/10` | Earshot `-15.0 LUFS`, `5.0/10` | AI Studio **`92/100`** (`VIRAL_PASS`)
+    - `#32` (`us_vault_clip_32.mp4`, `30.0s`, `2026-12-29`): Title `98/100` (`53c`) | Hook `8.7/10` | Earshot `-15.6 LUFS`, `5.0/10` | AI Studio **`92/100`** (`VIRAL_PASS`)
+- **Kya Kiya:**
+  1. `check_reference_channels.py` (`19` trending videos), `verify_viral_gate.py --channel`, aur `publish.py --test` (+ IG/FB Graph API media/post metrics) chalakar teeno platforms ka audit kiya.
+  2. `TypicalGamer` ke latest trending heatmap peaks (`VV3Vhj1grP0`, `JzAc6mMDB14`, `efmdUD_zk6k`) + `KaiCenat & IShowSpeed` (`Hcg067atjCU`) se `scripts/render_us_vault_batch3.py` banakar `4` naye `29.5–34.5s` `1080x1920` split-screen clips (`us_vault_clip_29..32.mp4`), Story cards (`1080x1920`), IG/FB Feed posts (`1080x1350`), YT thumbnails (`1280x720`), aur USA SEO metadata generate kiye.
+  3. Har clip ko 3-layer gate (`yt-agent` + `hook_checker.py`, `/earshot`, Google AI Studio) se guzara aur low-score/clipping/low-action drafts ko replace/re-master karke `4/4` naye clips ko **`VIRAL_PASS`** banaya.
+  4. `status.csv` (`#26–#32` = `7` `SCHEDULED` clips, `2026-12-23`..`2026-12-29`), `final_clips/summary.json`, `POSTING_STATUS.md`, `01_Reference_Check/weekly_plan_2026-12-22.md`, aur `AUTOMATION_LOG.md` update karke GitHub par push kiya.
+- **Ab Tak Kya Hua:**
+  - Total `25` clips (`#01–#25`) publish ho chuki hain (`#22–#25` YT + IG dono par live), YT par `6,614` total views / `4` subs, IG par `1` follower (`33` posts), FB Page par `38` followers.
+  - Agle `7` din (`2026-12-23` se `2026-12-29`) ke liye `7` verified `VIRAL_PASS` USA clips (`#26–#32`) `max 1 clip/day` rule ke saath queued hain.
+- **Isse Kya Fayda Hua & Aage Kya Fayda Hoga:**
+  - **Fayda Hua:** Khali (`0` `SCHEDULED`) queue aur source-mic clipping / low-action / intercom-clash clips auto-posting se pehle hi catch aur replace ho gayi.
+  - **Aage Fayda Hoga:** Clean `<=60` char titles (`98–100/100`), peak `9 PM IST` / US-friendly cadence, aur `85–92/100` 3-layer verified high-action gameplay (`5-Star Cop Car Chase`, `Prison NOOSE Sniper`, `Military Tower Fail`, `4-Star Glass Wall Crash`) lagatar `1/day` post hone se YT Shorts impressions (`0–9` views se `1K+` winners), IG comments/saves, aur FB Page reach tezi se recover aur grow karenge.
